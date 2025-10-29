@@ -1,0 +1,652 @@
+/* .result-container {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Unified Images Section */
+/* .images-section { 
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.original-image-container {
+  background: white;
+  border-radius: 12px;
+  padding: 0px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.original-image-container h3 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.original-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 2px solid #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: #fafbfc;
+}
+
+.processed-images-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.processed-image-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.processed-image-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.processed-image-card h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.processed-image {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 2px solid #f8f9fa;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  background: #fafbfc;
+}
+
+/* Results Section */
+/* .results-section { 
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid;
+  border: 1px solid #e9ecef;
+}
+
+.result-card.no-tumor {
+  border-left-color: #27ae60;
+  background: linear-gradient(135deg, #f8fff9 0%, #f0f9f4 100%);
+}
+
+.result-card.tumor-detected {
+  border-left-color: #e74c3c;
+  background: linear-gradient(135deg, #fff8f8 0%, #fef0f0 100%);
+}
+
+.result-card.inconclusive {
+  border-left-color: #f39c12;
+  background: linear-gradient(135deg, #fffbf0 0%, #fef9e7 100%);
+}
+
+.status-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.result-card h3 {
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.label {
+  color: #7f8c8d;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.value {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.tumor-type {
+  color: #e74c3c;
+}
+
+.confidence-high {
+  color: #e74c3c;
+}
+
+.metrics {
+  margin-top: 20px;
+}
+
+.metrics h4 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  background: white;
+  padding: 15px 10px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.metric:hover {
+  transform: translateY(-1px);
+}
+
+.metric-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.metric-value.grade.high-grade {
+  color: #e74c3c;
+}
+
+.metric-value.grade.low-grade {
+  color: #27ae60;
+}
+
+.metric-label {
+  color: #7f8c8d;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.note {
+  color: #7f8c8d;
+  font-style: italic;
+  text-align: center;
+  margin: 15px 0 0 0;
+  font-size: 0.9rem;
+  padding: 10px;
+  background: rgba(127, 140, 141, 0.1);
+  border-radius: 6px;
+}
+
+.predict-another-btn {
+  background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.predict-another-btn:hover {
+  background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(39, 174, 96, 0.4);
+}
+
+/* No Tumor specific styling */
+/* .no-tumor .processed-images-grid { 
+  display: none;
+}
+
+.no-tumor .original-image-container {
+  min-height: 400px;
+  justify-content: center;
+}
+
+/* Tumor specific styling */
+/* .tumor-detected .original-image-container { 
+  min-height: 250px;
+}
+
+/* Centered info items */
+/* .info-item-centered { 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f1f1;
+  text-align: center;
+}
+
+.info-item-centered .label {
+  color: #7f8c8d;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.info-item-centered .value {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1rem;
+} */
+
+.result-container {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Unified Images Section */
+.images-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.original-image-container {
+  background: white;
+  border-radius: 12px;
+  padding: 0px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.original-image-container h3 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.original-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 2px solid #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: #fafbfc;
+}
+
+.processed-images-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.processed-image-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.processed-image-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.processed-image-card h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.processed-image {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 2px solid #f8f9fa;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  background: #fafbfc;
+}
+
+/* Results Section */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid;
+  border: 1px solid #e9ecef;
+}
+
+.result-card.no-tumor {
+  border-left-color: #27ae60;
+  background: linear-gradient(135deg, #f8fff9 0%, #f0f9f4 100%);
+}
+
+.result-card.tumor-detected {
+  border-left-color: #e74c3c;
+  background: linear-gradient(135deg, #fff8f8 0%, #fef0f0 100%);
+}
+
+.result-card.inconclusive {
+  border-left-color: #f39c12;
+  background: linear-gradient(135deg, #fffbf0 0%, #fef9e7 100%);
+}
+
+/* NEW: Inappropriate image styling */
+.result-card.inappropriate {
+  border-left-color: #ff6b35;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.status-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.result-card h3 {
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.label {
+  color: #7f8c8d;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.value {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* NEW: Inappropriate text styling */
+.inappropriate-text {
+  color: #d84315;
+  font-weight: 600;
+}
+
+.tumor-type {
+  color: #e74c3c;
+}
+
+.confidence-high {
+  color: #e74c3c;
+}
+
+.metrics {
+  margin-top: 20px;
+}
+
+.metrics h4 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  background: white;
+  padding: 15px 10px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.metric:hover {
+  transform: translateY(-1px);
+}
+
+.metric-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.metric-value.grade.high-grade {
+  color: #e74c3c;
+}
+
+.metric-value.grade.low-grade {
+  color: #27ae60;
+}
+
+.metric-label {
+  color: #7f8c8d;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.note {
+  color: #7f8c8d;
+  font-style: italic;
+  text-align: center;
+  margin: 15px 0 0 0;
+  font-size: 0.9rem;
+  padding: 10px;
+  background: rgba(127, 140, 141, 0.1);
+  border-radius: 6px;
+}
+
+/* NEW: Warning message styling */
+.warning-message {
+  background-color: #fff3e0;
+  border: 1px solid #ffb74d;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 15px 0;
+  text-align: center;
+  color: #e65100;
+  font-weight: 500;
+}
+
+.predict-another-btn {
+  background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.predict-another-btn:hover {
+  background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(39, 174, 96, 0.4);
+}
+
+/* No Tumor specific styling */
+.no-tumor .processed-images-grid {
+  display: none;
+}
+
+.no-tumor .original-image-container {
+  min-height: 400px;
+  justify-content: center;
+}
+
+/* Tumor specific styling */
+.tumor-detected .original-image-container {
+  min-height: 250px;
+}
+
+/* Centered info items */
+.info-item-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f1f1;
+  text-align: center;
+}
+
+.info-item-centered .label {
+  color: #7f8c8d;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.info-item-centered .value {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Ensure proper spacing for the new layout */
+.images-section.no-tumor .original-image-container,
+.images-section.tumor-detected .original-image-container {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .result-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .processed-images-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .original-image {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .processed-image {
+    width: 200px;
+    height: 200px;
+  }
+}
