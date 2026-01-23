@@ -5,11 +5,11 @@ The project uses a **FastAPI** backend for model inference and a **React** front
 
 ##  Features
 
-- 🧩 Upload MRI images directly from the web app  
-- 🧠 Tumor detection and classification using deep learning models  
-- 🎯 Tumor region segmentation using U-Net architecture  
-- 🌐 Integrated dice + focal loss to minimize loss
-- ⚡ Fast inference powered by FastAPI backend  
+-  Upload MRI images directly from the web app  
+-  Tumor detection and classification using deep learning models  
+-  Tumor region segmentation using U-Net architecture  
+-  Integrated dice + focal loss to minimize loss
+-  Fast inference powered by FastAPI backend  
 
 ## Tech Stack
 
@@ -59,11 +59,11 @@ The project uses a **FastAPI** backend for model inference and a **React** front
 
 ## ⚙️ Installation & Setup
 
-### 1️⃣ Clone the Repository
+### Clone the Repository
 git clone https://github.com/<your-username>/BrainTumorDetection.git
 cd BrainTumorDetection
 
-### 2️⃣ Backend Setup (FastAPI)
+###  Backend Setup (FastAPI)
 cd backend
 pip install -r requirements.txt
 
@@ -72,7 +72,7 @@ uvicorn main:app --reload --host 127.0.0.1 --port 8000
 Backend runs at:
 -> http://127.0.0.1:8000
 
-### 3️⃣ Frontend Setup (React)
+###  Frontend Setup (React)
 Open a new terminal and run:
 cd frontend
 npm install
@@ -80,7 +80,7 @@ npm start
 Frontend runs at:
 -> http://localhost:3000
 
-### 4️⃣ Connecting Frontend & Backend
+###  Connecting Frontend & Backend
 In your frontend API file (e.g., src/api.js), ensure the base URL points to:
 http://127.0.0.1:8000
 
